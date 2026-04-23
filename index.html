@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaidilago</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Noto+Sans+TC:wght@300;400;700&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #c9a84c; --gold-light: #e8c96a; --dark: #0a0a0a;
+      --dark2: #111111; --card: #161616; --text: #e8e8e8; --text-muted: #888;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat','Noto Sans TC',sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; justify-content:space-between; align-items:center; padding:20px 60px; backdrop-filter:blur(12px); background:rgba(10,10,10,0.85); border-bottom:1px solid rgba(201,168,76,0.15); }
+    .nav-logo { font-size:1.4rem; font-weight:900; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+    .nav-links { display:flex; gap:36px; }
+    .nav-links a { text-decoration:none; color:var(--text-muted); font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; transition:color 0.3s; }
+    .nav-links a:hover { color:var(--gold); }
+
+    /* HERO */
+    .hero { min-height:100vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:120px 60px 80px; }
+    .hero-bg { position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(201,168,76,0.07) 0%,transparent 70%),radial-gradient(ellipse 50% 80% at 10% 80%,rgba(201,168,76,0.04) 0%,transparent 60%); }
+    .grid-overlay { position:absolute; inset:0; background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px); background-size:60px 60px; }
+    .hero-content { position:relative; z-index:2; max-width:900px; width:100%; }
+    .hero-eyebrow { font-size:0.72rem; letter-spacing:5px; color:var(--gold); text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:14px; }
+    .hero-eyebrow::before { content:''; display:block; width:36px; height:1px; background:var(--gold); }
+    .hero-name { font-size:clamp(3rem,8vw,7rem); font-weight:900; line-height:1; letter-spacing:-2px; text-transform:uppercase; color:#fff; margin-bottom:24px; }
+    .hero-name span { background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero-subtitle { font-size:1rem; color:var(--text-muted); letter-spacing:1px; line-height:1.8; max-width:520px; margin-bottom:48px; }
+    .hero-tags { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:52px; }
+    .tag { padding:8px 20px; border:1px solid rgba(201,168,76,0.35); border-radius:2px; font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold); background:rgba(201,168,76,0.05); transition:all 0.3s; }
+    .tag:hover { background:rgba(201,168,76,0.12); border-color:var(--gold); }
+    .hero-cta { display:inline-flex; align-items:center; gap:12px; padding:16px 36px; background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#000; text-decoration:none; font-weight:700; font-size:0.8rem; letter-spacing:3px; text-transform:uppercase; border-radius:2px; transition:all 0.3s; }
+    .hero-cta:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(201,168,76,0.35); }
+    .hero-ticker { position:absolute; bottom:0; left:0; right:0; padding:12px 0; border-top:1px solid rgba(201,168,76,0.1); overflow:hidden; background:rgba(10,10,10,0.6); }
+    .ticker-track { display:flex; gap:60px; animation:ticker 30s linear infinite; white-space:nowrap; padding:0 30px; }
+    .ticker-item { display:flex; align-items:center; gap:10px; font-size:0.7rem; letter-spacing:1px; color:var(--text-muted); }
+    .ticker-item .up { color:#4caf82; }
+    .ticker-item .down { color:#e05c5c; }
+    @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* SECTIONS */
+    .section-wrap { padding:100px 60px; max-width:1100px; margin:0 auto; }
+    .section-wrap-full { padding:100px 60px; background:var(--dark2); }
+    .section-inner { max-width:1100px; margin:0 auto; }
+    .section-label { font-size:0.68rem; letter-spacing:5px; color:var(--gold); text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:14px; }
+    .section-label::after { content:''; flex:1; height:1px; background:rgba(201,168,76,0.2); }
+    .section-title { font-size:clamp(1.8rem,4vw,2.8rem); font-weight:700; color:#fff; margin-bottom:48px; line-height:1.2; }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+    .about-text { font-size:1.05rem; color:var(--text-muted); line-height:2; }
+    .about-text strong { color:var(--gold); font-weight:600; }
+    .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+    .stat-card { background:var(--card); padding:32px; border:1px solid rgba(255,255,255,0.04); transition:border-color 0.3s; }
+    .stat-card:hover { border-color:rgba(201,168,76,0.3); }
+    .stat-number { font-size:2.4rem; font-weight:900; color:var(--gold); line-height:1; margin-bottom:8px; }
+    .stat-label { font-size:0.72rem; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; }
+
+    /* EXPERTISE */
+    .expertise-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .expertise-card { background:var(--card); padding:44px 36px; border:1px solid rgba(255,255,255,0.04); position:relative; overflow:hidden; transition:all 0.4s; }
+    .expertise-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--gold),transparent); transform:scaleX(0); transform-origin:left; transition:transform 0.4s; }
+    .expertise-card:hover { transform:translateY(-4px); border-color:rgba(201,168,76,0.2); }
+    .expertise-card:hover::before { transform:scaleX(1); }
+    .card-icon { font-size:2rem; margin-bottom:20px; }
+    .card-title { font-size:1rem; font-weight:700; color:#fff; margin-bottom:12px; letter-spacing:1px; }
+    .card-desc { font-size:0.85rem; color:var(--text-muted); line-height:1.8; }
+
+    /* SKILLS */
+    .skills-list { display:flex; flex-direction:column; gap:24px; }
+    .skill-header { display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.82rem; letter-spacing:1px; }
+    .skill-header span:last-child { color:var(--gold); }
+    .skill-bar { height:2px; background:rgba(255,255,255,0.06); border-radius:2px; overflow:hidden; }
+    .skill-fill { height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:2px; width:0; transition:width 1.2s cubic-bezier(0.4,0,0.2,1); }
+
+    /* CONTACT */
+    .contact-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+    .contact-info p { color:var(--text-muted); line-height:2; font-size:0.95rem; }
+    .ig-card { background:var(--card); border:1px solid rgba(201,168,76,0.2); border-radius:4px; padding:40px; text-align:center; transition:all 0.3s; }
+    .ig-card:hover { border-color:var(--gold); box-shadow:0 0 40px rgba(201,168,76,0.1); }
+    .ig-icon { width:64px; height:64px; margin:0 auto 20px; background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-radius:16px; display:flex; align-items:center; justify-content:center; }
+    .ig-icon svg { width:32px; height:32px; fill:white; }
+    .ig-card h3 { font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:6px; }
+    .ig-card p { color:var(--text-muted); font-size:0.82rem; letter-spacing:1px; margin-bottom:24px; }
+    .ig-btn { display:inline-block; padding:12px 28px; background:linear-gradient(135deg,#f09433,#dc2743,#bc1888); color:#fff; text-decoration:none; font-size:0.78rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; border-radius:2px; transition:opacity 0.3s; }
+    .ig-btn:hover { opacity:0.85; }
+
+    /* FOOTER */
+    footer { text-align:center; padding:40px 60px; border-top:1px solid rgba(255,255,255,0.05); color:var(--text-muted); font-size:0.72rem; letter-spacing:2px; }
+    footer span { color:var(--gold); }
+
+    /* ANIMATION */
+    .fade-in { opacity:0; transform:translateY(30px); transition:opacity 0.7s,transform 0.7s; }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      nav { padding:16px 24px; }
+      .nav-links { display:none; }
+      .hero { padding:100px 24px 80px; }
+      .section-wrap { padding:60px 24px; }
+      .section-wrap-full { padding:60px 24px; }
+      .about-grid, .expertise-grid, .contact-wrapper { grid-template-columns:1fr; }
+      .about-stats { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Kaidilago</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Professional Investor &middot; Quant Researcher</div>
+    <h1 class="hero-name"><span>Kaidilago</span></h1>
+    <p class="hero-subtitle">
+      專職股票期貨操作，深耕量化交易研究。<br>
+      以數據驅動策略，以紀律掌控風險，以複利積累財富。
+    </p>
+    <div class="hero-tags">
+      <div class="tag">量化交易</div>
+      <div class="tag">股票期貨</div>
+      <div class="tag">策略研究</div>
+      <div class="tag">體適能教練</div>
+    </div>
+    <a href="#contact" class="hero-cta">聯絡我 &rarr;</a>
+  </div>
+  <div class="hero-ticker">
+    <div class="ticker-track">
+      <div class="ticker-item">台積電 <span class="up">&#9650; 2.34%</span></div>
+      <div class="ticker-item">SPX <span class="up">&#9650; 0.87%</span></div>
+      <div class="ticker-item">BTC <span class="up">&#9650; 1.52%</span></div>
+      <div class="ticker-item">黃金 <span class="down">&#9660; 0.21%</span></div>
+      <div class="ticker-item">NQ <span class="up">&#9650; 1.18%</span></div>
+      <div class="ticker-item">原油 <span class="down">&#9660; 0.45%</span></div>
+      <div class="ticker-item">ETH <span class="up">&#9650; 2.11%</span></div>
+      <div class="ticker-item">費半 <span class="up">&#9650; 1.73%</span></div>
+      <div class="ticker-item">台積電 <span class="up">&#9650; 2.34%</span></div>
+      <div class="ticker-item">SPX <span class="up">&#9650; 0.87%</span></div>
+      <div class="ticker-item">BTC <span class="up">&#9650; 1.52%</span></div>
+      <div class="ticker-item">黃金 <span class="down">&#9660; 0.21%</span></div>
+      <div class="ticker-item">NQ <span class="up">&#9650; 1.18%</span></div>
+      <div class="ticker-item">原油 <span class="down">&#9660; 0.45%</span></div>
+      <div class="ticker-item">ETH <span class="up">&#9650; 2.11%</span></div>
+      <div class="ticker-item">費半 <span class="up">&#9650; 1.73%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <div class="section-label">About Me</div>
+  <h2 class="section-title">關於我</h2>
+  <div class="about-grid fade-in">
+    <div>
+      <p class="about-text">
+        我是 <strong>Kaidilago</strong>，一名<strong>專業投資者</strong>與<strong>量化交易研究員</strong>，
+        長期深耕股票與期貨市場，以系統化的量化模型驅動每一筆交易決策。
+        <br><br>
+        除了金融領域，我同時也是一名<strong>體適能健身教練</strong>——
+        相信在市場中保持紀律，就如同鍛鍊身體一樣，需要持續的自律與精準的執行力。
+        <br><br>
+        數據說話、策略為王、風險管理第一。
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-number">&#8734;</div><div class="stat-label">獲利潛力</div></div>
+      <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">市場監控</div></div>
+      <div class="stat-card"><div class="stat-number">3+</div><div class="stat-label">專業領域</div></div>
+      <div class="stat-card"><div class="stat-number">100%</div><div class="stat-label">執行紀律</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<div class="section-wrap-full" id="expertise">
+  <div class="section-inner">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">專業領域</h2>
+    <div class="expertise-grid">
+      <div class="expertise-card fade-in">
+        <div class="card-icon">&#128200;</div>
+        <div class="card-title">量化交易研究</div>
+        <p class="card-desc">以數學模型與統計分析為基礎，建構系統化的交易策略，排除情緒干擾，追求穩定Alpha。</p>
+      </div>
+      <div class="expertise-card fade-in">
+        <div class="card-icon">&#9889;</div>
+        <div class="card-title">股票期貨操作</div>
+        <p class="card-desc">深度研究台股、美股及衍生性商品市場，靈活運用多空策略與避險機制，掌握市場節奏。</p>
+      </div>
+      <div class="expertise-card fade-in">
+        <div class="card-icon">&#128170;</div>
+        <div class="card-title">體適能健身教練</div>
+        <p class="card-desc">相信健全的體魄是高效工作的基礎。提供科學化訓練規劃，幫助建立最佳身心狀態。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <div class="section-label">Core Skills</div>
+  <h2 class="section-title">核心能力</h2>
+  <div class="skills-list fade-in">
+    <div class="skill-item">
+      <div class="skill-header"><span>賺錢能力</span><span>MAX</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="99"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>量化策略開發</span><span>95%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>風險控管</span><span>92%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="92"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>市場分析</span><span>90%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-header"><span>體適能訓練規劃</span><span>88%</span></div>
+      <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section-wrap-full" id="contact">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">聯絡我</h2>
+    <div class="contact-wrapper fade-in">
+      <div class="contact-info">
+        <p>
+          無論您對量化交易有疑問、<br>
+          想了解投資策略，<br>
+          或是尋求健身訓練指導——<br><br>
+          歡迎透過 Instagram 與我聯繫，<br>
+          讓我們一起達到目標。
+        </p>
+      </div>
+      <div class="ig-card">
+        <div class="ig-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <h3>Instagram</h3>
+        <p>Follow me on IG</p>
+        <a href="https://www.instagram.com/" target="_blank" class="ig-btn">前往 Instagram</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <span>Kaidilago</span> &middot; All Rights Reserved</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
